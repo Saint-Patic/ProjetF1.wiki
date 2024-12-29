@@ -31,5 +31,6 @@ Pour finir, la durée totale qu'a roulée la voiture est actualisée.
 Cette fonction permet d'attribuer les points aux voitures en fonction de leur classement. Il faut lire le fichier csv contenant ces points s'il ne s'agit pas de la première course afin de récupérer les points déjà attribués. Après cette lecture, chaque voiture se voit attribuer un nombre de point en fonction de leur placement à la fin de la course du dimanche. Un point bonus sera attribuée à la voiture avec le meilleur tour et s'il est dans le top 10 (course) ou top 8 (sprint). 
 
  3. find_overall_best_times
+
 Cette fonction attribue à une voiture imaginaire les meilleurs temps généraux pour chaque secteur et le tour complet ainsi que le numéro des voitures pour chaque temps.    
 
