@@ -21,16 +21,17 @@ Concernant le découpage du projet, nous avons opté pour une structure regroupa
 ## Car.c
 
 Les fonctions principales de `car.c` sont : generate_sector_times, gestion_points et find_overall_best_times. 
- 1. Generate_sector_times 
+
+ 1. <u>generate_sector_times</u>
 
 La fonction attribue à la voiture mise en paramètre un temps aléatoire entre min_time et max_time (ex: 25s et 45s) pour chaque secteur et additionne ces trois temps pour avoir le temps général. Une vérification des temps se fait pour savoir si la voiture a battu son meilleur temps actuel. La probabilité de faire un pit_stop se fait à ce moment car il se fait dans le 3e secteur. 
 Pour finir, la durée totale qu'a roulée la voiture est actualisée.
 
- 2. gestion_points
+ 2. <u>gestion_points</u>
 
 Cette fonction permet d'attribuer les points aux voitures en fonction de leur classement. Il faut lire le fichier csv contenant ces points s'il ne s'agit pas de la première course afin de récupérer les points déjà attribués. Après cette lecture, chaque voiture se voit attribuer un nombre de point en fonction de leur placement à la fin de la course du dimanche. Un point bonus sera attribuée à la voiture avec le meilleur tour et s'il est dans le top 10 (course) ou top 8 (sprint). 
 
- 3. find_overall_best_times
+ 3. <u>find_overall_best_times</u>
 
 Cette fonction attribue à une voiture imaginaire les meilleurs temps généraux pour chaque secteur et le tour complet ainsi que le numéro des voitures pour chaque temps.    
 
