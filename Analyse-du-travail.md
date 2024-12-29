@@ -35,3 +35,9 @@ Cette fonction permet d'attribuer les points aux voitures en fonction de leur cl
 
 Cette fonction attribue à une voiture imaginaire les meilleurs temps généraux pour chaque secteur et le tour complet ainsi que le numéro des voitures pour chaque temps.    
 
+
+## Display.c
+
+Dans le fichier display.c, la fonction qui sera le plus utilisée est `display_practice_results`. Il s'agit de la fonction qui permet de visualiser les temps des voitures pour les séances d'essai/qualification et les dépassements lors de la course ou sprint. Après avoir créé l'en-tête, la fonction détermine le type de session pour afficher les valeurs pertinentes à la session simulée. La boucle `for` permet de créer chaque ligne du tableau et les conditions dans la boucle permette d'afficher l'état de la voiture (pit_stop, out).
+
+
