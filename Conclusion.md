@@ -10,6 +10,6 @@ hormis ces points obvious, je dirais :
 
 # Evolutions futures 
 
-- modification du paramètre lors de l'exé car inutile d'écrire à chaque fois `data/fichiers/.../....csv`. On peut juste noter `x_ville/type`
+- modification du paramètre lors de l'exé car inutile d'écrire à chaque fois `data/fichiers/.../....csv`. Il faudrait juste pouvoir noter `x_ville/type`
 - amélioration du code en lui même pour le rendre plus performant 
 - ...
