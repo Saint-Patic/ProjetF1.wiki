@@ -1,20 +1,21 @@
-# Plan de l'application
+# Structure du projet
 
-# Découpage en module
-
-Concernant le découpage du projet, nous avons opté pour une structure regroupant les différents types de fichiers:
+Concernant la structure du projet, nous avons opté pour une arborescence  regroupant les différents types de fichiers:
  - bin : contient l'exécutable main´
  - build : contient les fichiers .o servant d'intermédiaire dans la compilation. 
  - data : contient les fichiers csv en lien avec le projet. Il y a des sous-dossiers au nom de chaque ville où un grand prix se déroule.
  - docs : contient la documentation du projet. Le README explique comment exécuter le code
  - include : contient les fichiers .h nécessaire aux fichiers .c pour définir ou importer des librairies et fonctions
  - src : contient les fichiers .c, noyaux du projet. Chaque fichier se consacre à une partie précise du code.
-   - car : regroupe toutes les fonctions manipulant une voiture
-   - display : gère l'affichage dans le terminal
-   - file_manager : permet de lire ou écrire dans un fichier csv
-   - main : code principal qui simule une phase d'un grand prix
-   - simulate : regroupe les différentes simulations possible
-   - utils : fichier de fonctions utilitaires qui aident le reste du code
+
+# Découpage en module
+Dans le dossier `src` se trouve les fichiers suivants: 
+  - car : regroupe toutes les fonctions manipulant une voiture
+  - display : gère l'affichage dans le terminal
+  - file_manager : permet de lire ou écrire dans un fichier csv
+  - main : code principal qui simule une phase d'un grand prix
+  - simulate : regroupe les différentes simulations possible
+  - utils : fichier de fonctions utilitaires qui aident le reste du code
 
 # Plan des modules principaux
 
@@ -53,3 +54,8 @@ Cette fonction est utilisée pour stocker les meilleurs temps par secteurs et le
 3. <u>create_directories_from_csv_values</u>
 
 Grâce à cette fonction, il possible de créer tous les dossiers nécessaire au stockage des résultats des différents grands prix. A son exécution, elle récupère les noms des villes du fichier csv contenant la liste des grands prix de l'année et crée les différents noms en lien: `x_ville`. _x_ représente le numéro du grand prix et _ville_ le nom de la ville où se déroulera le week-end. Le code vérifie ensuite si ces noms de dossiers existent afin de ne pas créer des doublons.  
+
+
+## Main.c
+Dans le fichier `main.c`, aucunes fonctions ne sont créées. Elles sont importées de différentes librairies (librairies existantes ou librairies crées à partir des autres fichiers `.c`. 
+Avant d'initialiser les voitures, il faut vérifier si la session peut être simulée. Les principales vérifications sont l'existences des fichiers précédents ou si le numéro indiqué est possible (<= 0 et > 3 sont impossible, sauf pour course car il y en a qu'une seule). Après toutes les vérifications et l'initialisation, le code détermine la session a simulé et exécutera la fonction adéquate.  
