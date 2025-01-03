@@ -14,6 +14,7 @@ Dans le dossier `src` se trouve les fichiers suivants:
   - display : gère l'affichage dans le terminal
   - file_manager : permet de lire ou écrire dans un fichier csv
   - main : code principal qui simule une phase d'un grand prix
+  - semaphore : concerne les sémaphores et la mémoire partagée
   - simulate : regroupe les différentes simulations possible
   - utils : fichier de fonctions utilitaires qui aident le reste du code
 
@@ -59,3 +60,15 @@ Grâce à cette fonction, il possible de créer tous les dossiers nécessaire au
 ## Main.c
 Dans le fichier `main.c`, aucunes fonctions ne sont créées. Elles sont importées de différentes librairies (librairies existantes ou librairies crées à partir des autres fichiers `.c`. 
 Avant d'initialiser les voitures, il faut vérifier si la session peut être simulée. Les principales vérifications sont l'existences des fichiers précédents ou si le numéro indiqué est possible (<= 0 et > 3 sont impossible, sauf pour course car il y en a qu'une seule). Après toutes les vérifications et l'initialisation, le code détermine la session a simulé et exécutera la fonction adéquate.  
+
+## Semaphore.c
+On y retrouve tout ce qui touche aux sémaphores et à la mémoire partagée. 
+
+## Simulate.c
+Ce fichier contient les méthodes qui permettent les différentes simulations :
+1. <u>simulate_pit_stop</u>
+2. <u>simulate_sess<u>
+3. <u>simulate_qualification</u>
+4. <u>simulate_course</u>
+
+## Utils.c
