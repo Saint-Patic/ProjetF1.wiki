@@ -122,39 +122,39 @@ Ce fichier contient les méthodes qui permettent les différentes simulations :
 Ce fichier utils.c implémente diverses fonctions utilitaires pour la gestion et la validation des sessions de course, ainsi que des calculs liés à la simulation.
 
 Fonctions principales :
-1. <u>check_file_exists<\u> et <u>check_session_num<\u> :
+1. <u>check_file_exists</u> et <u>check_session_num</u> :
 
 Vérifient l'existence de fichiers nécessaires ou valident les numéros de session.
 Utilisées pour gérer les contraintes des sessions.
 
-2. <u>verifier_parametres<\u> :
+2. <u>verifier_parametres</u> :
 
 Valide les paramètres d'entrée pour une session en s'assurant que le fichier de session, la ville, et le type de session respectent les contraintes spécifiques (exemple : week-end spécial avec des sprints).
 
-3. <u>verifier_dossier_precedent<\u> :
+3. <u>verifier_dossier_precedent</u> :
 
 Vérifie si un dossier correspondant à la ville précédente existe et contient un fichier résumé, pour maintenir une continuité dans les données.
 
-4. <u>initialize_random<\u> et <u>random_float<\u> :
+4. <u>initialize_random<\u> et <u>random_float</u> :
 
 Initialisent et génèrent des nombres aléatoires, utilisés dans la simulation de course.
 
-5. <u>estimate_max_laps<\u> :
+5. <u>estimate_max_laps</u> :
 
 Calcule le nombre maximum de tours possibles en fonction de la durée de session et du temps d'un tour.
 
-6. <u>trim<\u> :
+6. <u>trim</u> :
 
 Supprime les espaces en début et en fin de chaîne, utile pour manipuler proprement les entrées utilisateur.
 
-7. <u>ternaire_moins_criminel<\u> :
+7. <u>ternaire_moins_criminel</u> :
 
 Simplifie les conditions complexes pour retourner des valeurs spécifiques en fonction d'un numéro de session.
 
-8. <u>is_special_weekend<\u> :
+8. <u>is_special_weekend</u> :
 
 Détermine si un week-end est "spécial" (exemple : avec des courses sprint) en lisant les données du fichier CSV des circuits.
 
-9. <u>calculate_total_laps<\u> :
+9. <u>calculate_total_laps</u> :
 
 Calcule le nombre total de tours pour une session donnée, basé sur la distance du circuit et de la session.
