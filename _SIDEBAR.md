@@ -1,6 +1,9 @@
 - [Introduction](Introduction.md)
   - [Analyse du travail](Introduction.md#analyse-du-travail)
   - [Conclusion](Introduction.md#conclusion)
+
+---
+
 - [Analyse du travail](Analyse-du-travail.md)
   - [Structure du projet](Analyse-du-travail.md#structure-du-projet)
   - [Découpage en modules](Analyse-du-travail.md#découpage-en-modules)
@@ -12,6 +15,9 @@
     - [Semaphore.c](Analyse-du-travail.md#semaphorec)
     - [Simulate.c](Analyse-du-travail.md#simulatec)
     - [Utils.c](Analyse-du-travail.md#utilsc)
+
+---
+
 - [Conclusion](Conclusion.md)
   - [Principales difficultés](Conclusion.md#principales-difficultés)
     - [Consignes vagues](Conclusion.md#1-consignes-vagues)
