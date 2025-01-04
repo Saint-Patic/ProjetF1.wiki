@@ -17,7 +17,6 @@ Dans le dossier `src` se trouve les fichiers suivants:
 - display : gère l'affichage dans le terminal
 - file_manager : permet de lire ou écrire dans un fichier csv
 - main : code principal qui simule une phase d'un grand prix
-- semaphore : concerne les sémaphores et la mémoire partagée
 - simulate : regroupe les différentes simulations possible
 - utils : fichier de fonctions utilitaires qui aident le reste du code
 
@@ -63,17 +62,22 @@ Grâce à cette fonction, il possible de créer tous les dossiers nécessaire au
 Dans le fichier `main.c`, aucunes fonctions ne sont créées. Elles sont importées de différentes librairies (librairies existantes ou librairies crées à partir des autres fichiers `.c`.
 Avant d'initialiser les voitures, il faut vérifier si la session peut être simulée. Les principales vérifications sont l'existences des fichiers précédents ou si le numéro indiqué est possible (<= 0 et > 3 sont impossible, sauf pour course car il y en a qu'une seule). Après toutes les vérifications et l'initialisation, le code détermine la session a simulé et exécutera la fonction adéquate.
 
-## Semaphore.c
-
-On y retrouve tout ce qui touche aux sémaphores et à la mémoire partagée.
-
 ## Simulate.c
 
 Ce fichier contient les méthodes qui permettent les différentes simulations :
 
-1. <u>simulate_pit_stop</u>
-2. <u>simulate_sess<u>
-3. <u>simulate_qualification</u>
-4. <u>simulate_course</u>
+1. _<u>simulate_pit_stop</u>_ : 
+Cette fonction est appelée quand une des voitures veut effectuer un pit stop. Le temps d'un pit stop est généré de manière aléatoire (entre 24 et 26 secondes). Seuls certains paramètres des voitures seront modifiés, comme le temps global que la voiture roule, le temps de son tour actuel et son nombre de pit stop déjà effectués.
+
+2. _<u>simulate_sess</u>_ : 
+La fonction `simulate_sess` permet de simuler une session qui est utilisée soit pour des essais, des qualifications ou bien la course. Elle utilise un tableau de voitures, un nombre total de tours, et un type de session (par exemple, "course" ou "essai"). Le code commence par créer un segment de mémoire partagée pour que les processus enfants puissent accéder et modifier les données des voitures. Les informations des voitures sont copiées dans ce segment. Pour chaque tour, un processus enfant est créé pour chaque voiture grâce à un fork. Chaque processus enfant gère un seul tour pour une voiture. Il effectue des tâches comme gérer les arrêts au stand et mettre à jour les données dans la mémoire partagée. Une fois son travail terminé, le processus enfant se termine. Le processus parent attend ensuite la fin de tous les processus enfants. Il récupère les données des voitures depuis la mémoire partagée et met à jour le tableau initial. Les résultats et les meilleurs temps sont affichés après chaque tour. À la fin de la session, la mémoire partagée est détachée et libérée. Cela garantit que les ressources sont correctement nettoyées. Ce code simule efficacement une session où chaque voiture peut agir indépendamment, mais les données sont centralisées pour une analyse globale.
+
+3. _<u>simulate_qualification</u>_ : 
+La fonction `simulate_qualification` simule une session de qualifications en fonction du numéro de session, du type de session, et du lieu de l'événement. Elle détermine combien de voitures participent et combien sont éliminées, ajuste la durée de la session et le fichier de résultats en fonction du type de session ("shootout" ou normal). Si ce n'est pas la première session, les voitures déjà éliminées sont chargées. Un tableau des voitures éligibles est créé, et le nombre de tours est estimé selon la durée. La simulation est réalisée avec simulate_sess. Après la session, les voitures sont triées, les résultats sont sauvegardés, et les voitures éliminées sont identifiées et enregistrées. Les ressources allouées sont libérées à la fin.
+
+4. _<u>simulate_course</u>_ : 
+La fonction `simulate_course` simule une session de course pour un événement. Elle ajuste la distance de la course et le chemin du fichier de classement en fonction du type de session (course normale ou "sprint"). Le fichier de classement est utilisé pour lire la grille de départ, qui est ensuite affichée.
+
+La course démarre après une brève pause, et le nombre total de tours est calculé en fonction de la ville et de la distance. La simulation de la session est réalisée avec `simulate_sess`. À la fin, les résultats sont sauvegardés, les points des voitures sont calculés et affichés, et les ressources allouées pour le fichier de classement sont libérées.
 
 ## Utils.c
