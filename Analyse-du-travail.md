@@ -105,34 +105,34 @@ Fonctions principales :
 Vérifient l'existence de fichiers nécessaires ou valident les numéros de session.
 Utilisées pour gérer les contraintes des sessions.
 
-1. `verifier_parametres` :
+2. `verifier_parametres` :
 
 Valide les paramètres d'entrée pour une session en s'assurant que le fichier de session, la ville, et le type de session respectent les contraintes spécifiques (exemple : week-end spécial avec des sprints).
 
-1. `verifier_dossier_precedent` :
+3. `verifier_dossier_precedent` :
 
 Vérifie si un dossier correspondant à la ville précédente existe et contient un fichier résumé, pour maintenir une continuité dans les données.
 
-1. `initialize_random` et `random_float` :
+4. `initialize_random` et `random_float` :
 
 Initialisent et génèrent des nombres aléatoires, utilisés dans la simulation de course.
 
-1. `estimate_max_laps` :
+5. `estimate_max_laps` :
 
 Calcule le nombre maximum de tours possibles en fonction de la durée de session et du temps d'un tour.
 
-1. `trim` :
+6. `trim` :
 
 Supprime les espaces en début et en fin de chaîne, utile pour manipuler proprement les entrées utilisateur.
 
-1. `ternaire_moins_criminel` :
+7. `ternaire_moins_criminel` :
 
 Simplifie les conditions complexes pour retourner des valeurs spécifiques en fonction d'un numéro de session.
 
-1. `is_special_weekend` :
+8. `is_special_weekend` :
 
 Détermine si un week-end est "spécial" (exemple : avec des courses sprint) en lisant les données du fichier CSV des circuits.
 
-1. `calculate_total_laps` :
+9. `calculate_total_laps` :
 
 Calcule le nombre total de tours pour une session donnée, basé sur la distance du circuit et de la session.
