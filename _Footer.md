@@ -1,5 +1,6 @@
 réalisé par 
-* Lemaire Nathan
 * Demarcq Alexis
-* Mertens Corentin
 * Gavage Arthur
+* Lemaire Nathan
+* Mertens Corentin
+
