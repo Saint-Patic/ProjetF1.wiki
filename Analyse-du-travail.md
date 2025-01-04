@@ -70,7 +70,7 @@ Pour terminer, le ficheir des points est mis à jour avec les points gagnés lor
 
 Cette fonction a pour but de trouver les meilleurs temps réalisés par des voitures lors d'une simulation. Elle compare les temps de chaque voiture pour déterminer laquelle a réalisé le meilleur tour complet et les meilleurs temps dans les 3 sections du circuit. Lorsqu'elle trouvé les meilleurs temps et quelle voiture l'a réalisé, elle les attribue à une voiture imaginaire afin de stocker les données.
 
-9.  <u>handle_pit_stop<\u>
+9.  <u>handle_pit_stop</u>
 
 ## Display.c
 
