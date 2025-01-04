@@ -96,3 +96,35 @@ Ce fichier contient les méthodes qui permettent les différentes simulations :
    La fonction `simulate_course` simule une session de course pour un événement. Elle ajuste la distance de la course et le chemin du fichier de classement en fonction du type de session (course normale ou "sprint"). Le fichier de classement est utilisé pour lire la grille de départ, qui est ensuite affichée. La course démarre après une brève pause, et le nombre total de tours est calculé en fonction de la ville et de la distance. La simulation de la session est réalisée avec `simulate_sess`. À la fin, les résultats sont sauvegardés, les points des voitures sont calculés et affichés, et les ressources allouées pour le fichier de classement sont libérées.
 
 ## Utils.c
+
+Ce fichier utils.c implémente diverses fonctions utilitaires pour la gestion et la validation des sessions de course, ainsi que des calculs liés à la simulation. Voici un résumé structuré :
+
+Fonctions principales :
+check_file_exists et check_session_num :
+
+Vérifient l'existence de fichiers nécessaires ou valident les numéros de session.
+Utilisées pour gérer les contraintes des sessions.
+verifier_parametres :
+
+Valide les paramètres d'entrée pour une session en s'assurant que le fichier de session, la ville, et le type de session respectent les contraintes spécifiques (exemple : week-end spécial avec des sprints).
+verifier_dossier_precedent :
+
+Vérifie si un dossier correspondant à la ville précédente existe et contient un fichier résumé, pour maintenir une continuité dans les données.
+initialize_random et random_float :
+
+Initialisent et génèrent des nombres aléatoires, utilisés dans la simulation de course.
+estimate_max_laps :
+
+Calcule le nombre maximum de tours possibles en fonction de la durée de session et du temps d'un tour.
+trim :
+
+Supprime les espaces en début et en fin de chaîne, utile pour manipuler proprement les entrées utilisateur.
+ternaire_moins_criminel :
+
+Simplifie les conditions complexes pour retourner des valeurs spécifiques en fonction d'un numéro de session.
+is_special_weekend :
+
+Détermine si un week-end est "spécial" (exemple : avec des courses sprint) en lisant les données du fichier CSV des circuits.
+calculate_total_laps :
+
+Calcule le nombre total de tours pour une session donnée, basé sur la distance du circuit et de la session.
