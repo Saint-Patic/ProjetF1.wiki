@@ -32,23 +32,43 @@ Dans le dossier `src` se trouve les fichiers suivants:
 
 ## Car.c
 
-Les fonctions principales de `car.c` sont : generate_sector_times, gestion_points et find_overall_best_times.
+Ce fichier contient les fonctions qui concernent la gestion des sémaphores et l'initialisation des voitures. Pour la gestion des sémaphores, on utilise l'algorithme de Courtois.
 
-1.  <u>generate_sector_times</u>
+1.  <u>init_semaphore</u>
+
+La fonction initialise un sémaphore ("sem" dans notre cas) nommé avec une valeur initiale de 1 (sémaphore binaire) via sem_open. Elle crée le sémaphore s'il n'existe pas, vérifie les erreurs d'ouverture, affiche un message en cas d'échec, et arrête le programme si nécessaire. Ce sémaphore est utilisé pour synchroniser l'accès entre plusieurs processus.
+
+2.  <u>destroy_semaphore</u>
+
+Cette méthode va "détruire" le sémaphore quand on en a plus besoin.
+
+3.  <u>enter_critical_section</u>
+
+Cette fonction permet au processus _i_ de demander l'accès à une section critique. Elle utilise un mécanisme de tourniquet pour attendre son tour tout en s'assurant qu'aucun autre processus n'est déjà dans la section critique. Une fois son tour venu, le processus marque qu'il a acquis la section critique.
+
+4.  <u>exit_critical_section</u>
+
+
+
+5.  <u>generate_sector_times</u>
 
 La fonction gère une voiture à la fois et lui attribue un temps aléatoire entre _min_time_ et _max_time_ (ex: 25s et 45s) pour chacun des 3 secteur et additionne ces derniers pour obtenir le temps pour compléter un tour de circuit.
 Une comparaison est effectuée entre les meilleurs temps actuels par secteur de la voiture et les temps réalisés au dernier tour pour déterminer si la voiture a battu ses records (secteurs 1 à 3 et temps total).
 Chaque voiture a la possibilité de s'arrêter en pit-stop, moment où les pneus sont changés et le plein est effectué. Les stands où se déroulent les pit-stops se trouvent dans le dernier secteur de la course. Afin de simuler ce moment, une petite probalité a été définie pour indiquer s'il faut s'arreter ou pas.
 Enfin, la durée totale de conduite de la voiture est actualisée.
 
-2.  <u>gestion_points</u>
+6.  <u>update_best_times</u>
+
+7.  <u>gestion_points</u>
 
 Cette fonction permet d'attribuer les points aux voitures en fonction de leur classement d'arrivée pour un grand prix. S'il ne s'agit pas de la première course, le fichier CSV `gestion_points.csv` contenant les points est lu afin de récupérer les points déjà attribués. Chaque voiture se voit attribuer un nombre de point en fonction de son classement d'arrivée à la fin de la course du dimanche. Un point bonus est attribué à la voiture avec le meilleur tour mais uniquement dans le cas où la voiture termine la course dans le top 10 ou le sprint dans le top 8.
 Pour terminer, le ficheir des points est mis à jour avec les points gagnés lors du grand prix
 
-3.  <u>find_overall_best_times</u>
+8.  <u>find_overall_best_times</u>
 
 Cette fonction a pour but de trouver les meilleurs temps réalisés par des voitures lors d'une simulation. Elle compare les temps de chaque voiture pour déterminer laquelle a réalisé le meilleur tour complet et les meilleurs temps dans les 3 sections du circuit. Lorsqu'elle trouvé les meilleurs temps et quelle voiture l'a réalisé, elle les attribue à une voiture imaginaire afin de stocker les données.
+
+9.
 
 ## Display.c
 
