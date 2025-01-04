@@ -1,8 +1,8 @@
 # Introduction
 
-Ce rapport concerne le projet du cours d'OS. L'objectif de ce projet est de développer un programme permettant de simuler un championnat de F1 comportant 24 Grands Prix. 
+Ce rapport concerne le projet du cours d'Operating System (OS). L'objectif de ce projet est de développer un programme permettant de simuler un championnat de F1 comportant 24 grands prix. 
 
-Pour rendre la simulation réaliste, un week-end complet est simulé, en commençant par les essais, puis les qualifications et enfin la course. De plus, certains Grands Prix comprennent un sprint. 
+Pour rendre la simulation réaliste, un week-end complet est simulé, en commençant par les essais, puis les qualifications et enfin la course. De plus, certains grands prix comprennent un sprint. 
 
 Les numéros des voitures sont fixés dans le code, et le résultat de chaque essai, qualification, course, sprint shootout et sprint est enregistré dans des fichiers au format CSV, avec un titre correspondant à la partie concernée.
 
