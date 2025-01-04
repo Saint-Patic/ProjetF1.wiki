@@ -48,7 +48,7 @@ Cette fonction permet au processus _i_ de demander l'accès à une section criti
 
 4.  <u>exit_critical_section</u>
 
-
+Une fois que le processus à fini, on passe au suivant et on libère la section critique.
 
 5.  <u>generate_sector_times</u>
 
@@ -58,6 +58,8 @@ Chaque voiture a la possibilité de s'arrêter en pit-stop, moment où les pneus
 Enfin, la durée totale de conduite de la voiture est actualisée.
 
 6.  <u>update_best_times</u>
+
+Cette fonction va mettre à jour le meilleur temps de chaque voiture.
 
 7.  <u>gestion_points</u>
 
